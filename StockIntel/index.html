@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>NiveshAI — India's Smartest Investment Intelligence</title>
+  <meta name="description" content="AI-powered NSE/BSE stock prediction platform with live tracking, technical analysis, mutual fund intelligence and future price forecasting for Indian investors."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════ SPLASH SCREEN ══════════ -->
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-logo">🇮🇳</div>
+    <div class="splash-title">NiveshAI</div>
+    <div class="splash-sub">India's AI Investment Intelligence Platform</div>
+    <div class="splash-bar"><div class="splash-fill" id="splashFill"></div></div>
+    <div class="splash-status" id="splashStatus">Initialising AI Prediction Engine...</div>
+  </div>
+</div>
+
+<!-- ══════════ MAIN LAYOUT ══════════ -->
+<div id="appRoot" style="display:none">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-flag">🇮🇳</div>
+    <div>
+      <div class="logo-name">NiveshAI</div>
+      <div class="logo-tag">NSE · BSE · MF Intelligence</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">MARKETS</div>
+    <a href="#" class="nav-item active" data-page="dashboard"><span class="nv-ico">⚡</span>Live Dashboard</a>
+    <a href="#" class="nav-item" data-page="predictor"><span class="nv-ico">🔮</span>AI Predictor</a>
+    <a href="#" class="nav-item" data-page="scanner"><span class="nv-ico">🔍</span>Stock Scanner</a>
+    <a href="#" class="nav-item" data-page="watchlist"><span class="nv-ico">👁️</span>Watchlist</a>
+
+    <div class="nav-section-label" style="margin-top:8px">INVEST</div>
+    <a href="#" class="nav-item" data-page="mf"><span class="nv-ico">🏦</span>Mutual Funds</a>
+    <a href="#" class="nav-item" data-page="ipo"><span class="nv-ico">🚀</span>IPO Tracker</a>
+    <a href="#" class="nav-item" data-page="portfolio"><span class="nv-ico">💼</span>My Portfolio</a>
+    <a href="#" class="nav-item" data-page="sip"><span class="nv-ico">📅</span>SIP Planner</a>
+
+    <div class="nav-section-label" style="margin-top:8px">TOOLS</div>
+    <a href="#" class="nav-item" data-page="alerts"><span class="nv-ico">🔔</span>Smart Alerts</a>
+    <a href="#" class="nav-item" data-page="news"><span class="nv-ico">📰</span>News & Signals</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="market-pill" id="mktPill">
+      <span class="mkt-dot" id="mktDot"></span>
+      <span id="mktLabel">Market Closed</span>
+    </div>
+    <div class="sidebar-time" id="sideTime"></div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main" id="mainWrap">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <div class="tb-search-wrap">
+      <span class="tbs-icon">🔍</span>
+      <input id="tbSearch" type="text" placeholder="Search NSE / BSE stock or symbol... (RELIANCE, TCS, HDFC...)" autocomplete="off"/>
+      <div id="tbSearchDrop" class="tb-search-drop"></div>
+    </div>
+    <div class="tb-right">
+      <div class="nifty-mini" id="niftyMini"></div>
+      <div class="live-pill"><span class="lp-dot"></span>LIVE</div>
+      <button class="bell-btn" onclick="showPage('alerts')">🔔<span class="bell-badge" id="bellBadge">0</span></button>
+    </div>
+  </header>
+
+  <!-- ══ DASHBOARD ══ -->
+  <section class="page active" id="page-dashboard">
+    <div class="ph"><h1>📊 Live Market Dashboard</h1><p class="ph-sub">Real-time NSE · BSE · F&O Intelligence</p></div>
+
+    <!-- INDEX ROW -->
+    <div class="idx-row" id="idxRow"></div>
+
+    <div class="dash-grid">
+      <!-- Main Chart -->
+      <div class="gc gc-wide glass">
+        <div class="gc-head">
+          <div>
+            <div class="gc-title" id="mainChartTitle">NIFTY 50 — Live Chart</div>
+            <div class="chip-row" id="mainChartChips"></div>
+          </div>
+          <div class="chart-price-info">
+            <div class="cpi-price" id="cpiPrice">—</div>
+            <div class="cpi-change" id="cpiChange">—</div>
+          </div>
+        </div>
+        <canvas id="mainChart"></canvas>
+        <div class="range-row" id="mainRangeRow">
+          <button class="rb active" data-r="1D">1D</button>
+          <button class="rb" data-r="1W">1W</button>
+          <button class="rb" data-r="1M">1M</button>
+          <button class="rb" data-r="3M">3M</button>
+          <button class="rb" data-r="6M">6M</button>
+          <button class="rb" data-r="1Y">1Y</button>
+        </div>
+      </div>
+
+      <!-- AI Signal Panel -->
+      <div class="gc glass">
+        <div class="gc-head"><div class="gc-title">🤖 AI Signal Feed</div><span class="live-dot-small"></span></div>
+        <div id="aiSignalFeed"></div>
+      </div>
+
+      <!-- Top Gainers -->
+      <div class="gc glass">
+        <div class="gc-head"><div class="gc-title">🚀 Top Gainers (NSE)</div></div>
+        <div id="topGainers"></div>
+      </div>
+
+      <!-- Top Losers -->
+      <div class="gc glass">
+        <div class="gc-head"><div class="gc-title">📉 Top Losers (NSE)</div></div>
+        <div id="topLosers"></div>
+      </div>
+
+      <!-- Market Breadth -->
+      <div class="gc glass">
+        <div class="gc-head"><div class="gc-title">📊 Market Breadth</div></div>
+        <div id="marketBreadth"></div>
+      </div>
+
+      <!-- Sector Heat -->
+      <div class="gc glass">
+        <div class="gc-head"><div class="gc-title">🔥 Sector Heatmap</div></div>
+        <div id="sectorHeat"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ AI PREDICTOR ══ -->
+  <section class="page" id="page-predictor">
+    <div class="ph">
+      <h1>🔮 AI Future Prediction Engine</h1>
+      <p class="ph-sub">Multi-layer technical analysis · Pattern recognition · Confidence scoring — <strong style="color:var(--orange)">Note: Markets carry inherent uncertainty. Use as guidance, not a guarantee.</strong></p>
+    </div>
+
+    <div class="pred-search-row">
+      <input id="predInput" type="text" placeholder="Enter NSE symbol (RELIANCE, TCS, HDFCBANK, INFY, BAJFINANCE...)"/>
+      <button class="btn-grad" onclick="runPrediction()">🔮 Predict Now</button>
+    </div>
+    <div class="quick-row" id="predQuickRow"></div>
+
+    <div id="predResult" class="pred-result hidden">
+
+      <!-- Hero Card -->
+      <div class="pred-hero glass">
+        <div class="ph-left">
+          <div class="pred-sym" id="pred-sym"></div>
+          <div class="pred-name" id="pred-name"></div>
+          <div class="pred-exchange" id="pred-exchange"></div>
+          <div class="pred-price-row">
+            <span class="pred-price" id="pred-price"></span>
+            <span class="pred-chg" id="pred-chg"></span>
+          </div>
+        </div>
+        <div class="ph-right">
+          <div class="confidence-ring" id="confRing">
+            <canvas id="confCanvas" width="140" height="140"></canvas>
+            <div class="cr-inner">
+              <div class="cr-score" id="cr-score">—</div>
+              <div class="cr-label">Confidence</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verdict Banner -->
+      <div class="verdict-banner" id="verdictBanner"></div>
+
+      <!-- Prediction Grid -->
+      <div class="pred-grid">
+
+        <!-- Price Targets -->
+        <div class="glass pred-card">
+          <div class="pc-head">🎯 Price Targets (AI Forecast)</div>
+          <div id="priceTargets"></div>
+        </div>
+
+        <!-- Technical Analysis -->
+        <div class="glass pred-card">
+          <div class="pc-head">📐 Technical Indicators</div>
+          <div id="techIndicators"></div>
+        </div>
+
+        <!-- Chart Patterns -->
+        <div class="glass pred-card">
+          <div class="pc-head">🕯️ Pattern Recognition</div>
+          <div id="patternRecog"></div>
+        </div>
+
+        <!-- Multi-layer AI Model -->
+        <div class="glass pred-card">
+          <div class="pc-head">🧠 AI Model Breakdown</div>
+          <div id="aiModelBreakdown"></div>
+        </div>
+
+        <!-- Historical Accuracy -->
+        <div class="glass pred-card">
+          <div class="pc-head">📜 Historical Analysis</div>
+          <div id="histAnalysis"></div>
+        </div>
+
+        <!-- Risk Assessment -->
+        <div class="glass pred-card">
+          <div class="pc-head">⚖️ Risk Assessment</div>
+          <div id="riskAssessment"></div>
+        </div>
+
+      </div>
+
+      <!-- Prediction Chart -->
+      <div class="glass" style="padding:20px;margin-top:20px">
+        <div class="gc-head">
+          <div class="gc-title" id="predChartTitle">Price History + AI Forecast</div>
+          <div class="forecast-legend">
+            <span class="fl-item"><span style="background:var(--cyan)"></span>Historical</span>
+            <span class="fl-item"><span style="background:var(--orange);border-style:dashed"></span>AI Forecast</span>
+            <span class="fl-item"><span style="background:rgba(245,158,11,0.2)"></span>Confidence Band</span>
+          </div>
+        </div>
+        <canvas id="predChart" height="240"></canvas>
+      </div>
+
+      <!-- AI Full Report -->
+      <div class="glass" style="padding:24px;margin-top:20px" id="aiFullReport"></div>
+
+    </div>
+  </section>
+
+  <!-- ══ STOCK SCANNER ══ -->
+  <section class="page" id="page-scanner">
+    <div class="ph"><h1>🔍 NSE Stock Scanner</h1><p class="ph-sub">Filter stocks by technical conditions across NSE</p></div>
+    <div class="scanner-filters glass">
+      <div class="sf-row">
+        <label>Trend</label>
+        <select id="sf-trend">
+          <option value="all">All</option>
+          <option value="uptrend">Uptrend</option>
+          <option value="downtrend">Downtrend</option>
+          <option value="sideways">Sideways</option>
+        </select>
+      </div>
+      <div class="sf-row">
+        <label>RSI</label>
+        <select id="sf-rsi">
+          <option value="all">All</option>
+          <option value="oversold">Oversold (&lt;30)</option>
+          <option value="neutral">Neutral (30–70)</option>
+          <option value="overbought">Overbought (&gt;70)</option>
+        </select>
+      </div>
+      <div class="sf-row">
+        <label>MACD</label>
+        <select id="sf-macd">
+          <option value="all">All</option>
+          <option value="bullish">Bullish Crossover</option>
+          <option value="bearish">Bearish Crossover</option>
+        </select>
+      </div>
+      <div class="sf-row">
+        <label>Signal</label>
+        <select id="sf-signal">
+          <option value="all">All Signals</option>
+          <option value="buy">BUY</option>
+          <option value="strong_buy">STRONG BUY</option>
+          <option value="sell">SELL</option>
+          <option value="hold">HOLD</option>
+        </select>
+      </div>
+      <button class="btn-grad" onclick="runScanner()">🔍 Scan Now</button>
+    </div>
+    <div id="scanResults" class="scan-results-grid"></div>
+  </section>
+
+  <!-- ══ WATCHLIST ══ -->
+  <section class="page" id="page-watchlist">
+    <div class="ph"><h1>👁️ My Watchlist</h1><p class="ph-sub">Track stocks in real-time with live AI signals</p></div>
+    <div class="wl-add-row">
+      <input id="wlInput" type="text" placeholder="Add NSE symbol (e.g. RELIANCE, TCS, BAJFINANCE)"/>
+      <button class="btn-grad" onclick="addWL()">+ Add</button>
+    </div>
+    <div id="wlGrid" class="wl-grid"></div>
+  </section>
+
+  <!-- ══ MUTUAL FUNDS ══ -->
+  <section class="page" id="page-mf">
+    <div class="ph"><h1>🏦 Mutual Fund Intelligence</h1><p class="ph-sub">Compare, analyse and pick the best MFs for your goal</p></div>
+    <div class="mf-tabs">
+      <button class="mf-tab active" data-mftab="equity">Equity Funds</button>
+      <button class="mf-tab" data-mftab="debt">Debt Funds</button>
+      <button class="mf-tab" data-mftab="hybrid">Hybrid Funds</button>
+      <button class="mf-tab" data-mftab="elss">ELSS (Tax Saving)</button>
+    </div>
+    <div id="mfContent"></div>
+  </section>
+
+  <!-- ══ IPO TRACKER ══ -->
+  <section class="page" id="page-ipo">
+    <div class="ph"><h1>🚀 IPO Tracker</h1><p class="ph-sub">Upcoming & recent NSE/BSE IPOs with AI subscription guidance</p></div>
+    <div class="ipo-tabs">
+      <button class="ipo-tab active" data-ipotab="upcoming">Upcoming IPOs</button>
+      <button class="ipo-tab" data-ipotab="open">Open Now</button>
+      <button class="ipo-tab" data-ipotab="allot">Allotment Status</button>
+      <button class="ipo-tab" data-ipotab="listed">Recently Listed</button>
+    </div>
+    <div id="ipoContent"></div>
+  </section>
+
+  <!-- ══ PORTFOLIO ══ -->
+  <section class="page" id="page-portfolio">
+    <div class="ph"><h1>💼 My Portfolio</h1><p class="ph-sub">Track all your NSE/BSE holdings with live P&L</p></div>
+    <div class="port-add-row">
+      <input id="pa-sym" type="text" placeholder="NSE Symbol"/>
+      <input id="pa-qty" type="number" placeholder="Qty"/>
+      <input id="pa-buy" type="number" placeholder="Avg. Buy Price (₹)"/>
+      <input id="pa-date" type="date"/>
+      <button class="btn-grad" onclick="addPort()">Add Position</button>
+    </div>
+    <div class="port-summary glass" id="portSummary"></div>
+    <div id="portGrid" class="port-grid"></div>
+  </section>
+
+  <!-- ══ SIP PLANNER ══ -->
+  <section class="page" id="page-sip">
+    <div class="ph"><h1>📅 SIP & Goal Planner</h1><p class="ph-sub">Plan your SIP to achieve any financial goal</p></div>
+    <div id="sipContent"></div>
+  </section>
+
+  <!-- ══ ALERTS ══ -->
+  <section class="page" id="page-alerts">
+    <div class="ph"><h1>🔔 Smart Price Alerts</h1><p class="ph-sub">Get notified instantly when any condition is met</p></div>
+    <div class="alerts-layout">
+      <div class="glass alert-form-card">
+        <div class="afc-title">Create Alert</div>
+        <input id="al-sym" type="text" placeholder="NSE Symbol (RELIANCE, TCS...)"/>
+        <select id="al-type">
+          <option value="above">Price Crosses Above ₹</option>
+          <option value="below">Price Falls Below ₹</option>
+          <option value="up_pct">% Gain Exceeds</option>
+          <option value="down_pct">% Drop Exceeds</option>
+          <option value="rsi_ob">RSI Overbought (&gt;70)</option>
+          <option value="rsi_os">RSI Oversold (&lt;30)</option>
+          <option value="vol_spike">Volume Spike (3×)</option>
+        </select>
+        <input id="al-val" type="number" placeholder="Value (₹ or %)"/>
+        <button class="btn-grad" onclick="createAlert()">🔔 Create Alert</button>
+      </div>
+      <div>
+        <div style="font-weight:700;margin-bottom:12px;font-size:15px">Active Alerts</div>
+        <div id="alertsList"></div>
+      </div>
+    </div>
+    <div class="glass" style="margin-top:20px;padding:20px">
+      <div class="gc-head"><div class="gc-title">📣 Notification History</div></div>
+      <div id="alertNotifs"></div>
+    </div>
+  </section>
+
+  <!-- ══ NEWS ══ -->
+  <section class="page" id="page-news">
+    <div class="ph"><h1>📰 News & Market Signals</h1><p class="ph-sub">AI-analysed news with sentiment scoring for Indian markets</p></div>
+    <div class="news-filters-row" id="newsFilterRow"></div>
+    <div id="newsGrid" class="news-grid"></div>
+  </section>
+
+</main>
+</div>
+
+<!-- TOAST -->
+<div id="toastBox" class="toast-box"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

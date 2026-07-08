@@ -1,0 +1,114 @@
+2026-07-08 23:18:21,457 [INFO] ╔══════════════════════════════════════════════╗
+2026-07-08 23:18:21,457 [INFO] ║  NiveshAI Engine — Fully Dynamic Mode       ║
+2026-07-08 23:18:21,457 [INFO] ║  No hardcoded data — everything from web     ║
+2026-07-08 23:18:21,457 [INFO] ╚══════════════════════════════════════════════╝
+2026-07-08 23:18:21,457 [INFO] config.json created — update email settings to enable alerts
+2026-07-08 23:18:21,457 [INFO] ⏱  Interval: every 5 minutes
+2026-07-08 23:18:21,457 [INFO] 📧  Email: OFF (update config.json)
+2026-07-08 23:18:21,457 [INFO] 📑  Indices: ['NIFTY 50', 'NIFTY NEXT 50', 'NIFTY MIDCAP 100']
+2026-07-08 23:18:21,457 [INFO] ═══════════════════════════════════════════════════════
+2026-07-08 23:18:21,457 [INFO]   🚀 NiveshAI Cycle — 08 Jul 2026 11:18 PM
+2026-07-08 23:18:21,457 [INFO] ═══════════════════════════════════════════════════════
+2026-07-08 23:18:21,457 [INFO] 🔍 Discovering stocks from NSE indices...
+2026-07-08 23:18:23,203 [WARNING] NSE index API 404 for NIFTY 50
+2026-07-08 23:18:24,311 [WARNING] NSE index API 404 for NIFTY NEXT 50
+2026-07-08 23:18:25,494 [WARNING] NSE index API 404 for NIFTY MIDCAP 100
+2026-07-08 23:18:26,497 [INFO] Total discovered: 0 unique NSE stocks
+2026-07-08 23:18:26,499 [INFO] 📊 Fetching live index quotes...
+2026-07-08 23:18:30,725 [INFO] 📈 Fetching NSE gainers/losers...
+2026-07-08 23:18:31,918 [WARNING] NSE gainers: slice(None, 10, None)
+2026-07-08 23:18:32,007 [WARNING] NSE losers: slice(None, 10, None)
+2026-07-08 23:18:32,008 [INFO] ⚙️ Analysing 0 stocks...
+2026-07-08 23:18:32,008 [INFO] ✅ Analysed 0 stocks
+2026-07-08 23:18:32,008 [INFO] 📰 Fetching news...
+2026-07-08 23:18:38,883 [INFO] Fetched 24 news articles
+2026-07-08 23:18:38,885 [INFO] 🎟️ Fetching IPOs...
+2026-07-08 23:18:42,604 [INFO] 🏦 Fetching MF NAVs from AMFI...
+2026-07-08 23:18:43,597 [INFO] AMFI: 13973 MF schemes loaded
+2026-07-08 23:18:43,619 [INFO] 🔔 Checking alert conditions...
+2026-07-08 23:18:43,619 [INFO]   Cycle done — 0 stocks, 0 alerts
+2026-07-08 23:18:43,619 [INFO] ✅ Engine running — Ctrl+C to stop
+2026-07-08 23:20:21,986 [INFO] ╔══════════════════════════════════════════════╗
+2026-07-08 23:20:21,986 [INFO] ║  NiveshAI Engine — Fully Dynamic Mode       ║
+2026-07-08 23:20:21,986 [INFO] ║  No hardcoded data — everything from web     ║
+2026-07-08 23:20:21,986 [INFO] ╚══════════════════════════════════════════════╝
+2026-07-08 23:20:21,987 [INFO] ⏱  Interval: every 5 minutes
+2026-07-08 23:20:21,987 [INFO] 📧  Email: OFF (update config.json)
+2026-07-08 23:20:21,987 [INFO] 📑  Indices: ['NIFTY 50', 'NIFTY NEXT 50', 'NIFTY MIDCAP 100']
+2026-07-08 23:20:21,987 [INFO] ═══════════════════════════════════════════════════════
+2026-07-08 23:20:21,987 [INFO]   🚀 NiveshAI Cycle — 08 Jul 2026 11:20 PM
+2026-07-08 23:20:21,987 [INFO] ═══════════════════════════════════════════════════════
+2026-07-08 23:20:21,987 [INFO] 🔍 Discovering stocks from NSE indices...
+2026-07-08 23:20:23,442 [WARNING] NSE index API 404 for NIFTY 50
+2026-07-08 23:20:24,592 [WARNING] NSE index API 404 for NIFTY NEXT 50
+2026-07-08 23:20:25,755 [WARNING] NSE index API 404 for NIFTY MIDCAP 100
+2026-07-08 23:20:26,761 [WARNING] NSE API blocked discovery. Using FALLBACK_STOCKS list.
+2026-07-08 23:20:26,761 [INFO] Total discovered: 44 unique NSE stocks
+2026-07-08 23:20:26,764 [INFO] 📊 Fetching live index quotes...
+2026-07-08 23:20:31,019 [INFO] 📈 Fetching NSE gainers/losers...
+2026-07-08 23:20:32,414 [WARNING] NSE gainers: slice(None, 10, None)
+2026-07-08 23:20:32,675 [WARNING] NSE losers: slice(None, 10, None)
+2026-07-08 23:20:32,676 [INFO] ⚙️ Analysing 44 stocks...
+2026-07-08 23:20:38,769 [ERROR] $SBI.NS: possibly delisted; no price data found  (period=1y)
+2026-07-08 23:20:40,461 [ERROR] HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: L&T.NS"}}}
+2026-07-08 23:20:41,462 [ERROR] $L&T.NS: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-08 23:20:43,639 [ERROR] HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: HUL.NS"}}}
+2026-07-08 23:20:44,477 [ERROR] $HUL.NS: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-08 23:20:57,053 [ERROR] $TATMOTORS.NS: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-08 23:21:09,419 [INFO] ✅ Analysed 40 stocks
+2026-07-08 23:21:09,419 [INFO] 📰 Fetching news...
+2026-07-08 23:21:12,463 [INFO] Fetched 17 news articles
+2026-07-08 23:21:12,464 [INFO] 🎟️ Fetching IPOs...
+2026-07-08 23:21:16,122 [INFO] 🏦 Fetching MF NAVs from AMFI...
+2026-07-08 23:21:17,636 [INFO] AMFI: 13973 MF schemes loaded
+2026-07-08 23:21:17,660 [INFO] 🔔 Checking alert conditions...
+2026-07-08 23:21:17,661 [INFO]   Cycle done — 40 stocks, 2 alerts
+2026-07-08 23:21:17,661 [INFO] ✅ Engine running — Ctrl+C to stop
+2026-07-08 23:26:17,722 [INFO] ═══════════════════════════════════════════════════════
+2026-07-08 23:26:17,725 [INFO]   🚀 NiveshAI Cycle — 08 Jul 2026 11:26 PM
+2026-07-08 23:26:17,725 [INFO] ═══════════════════════════════════════════════════════
+2026-07-08 23:26:17,727 [INFO] 🔍 Discovering stocks from NSE indices...
+2026-07-08 23:26:19,088 [WARNING] NSE index API 404 for NIFTY 50
+2026-07-08 23:26:20,190 [WARNING] NSE index API 404 for NIFTY NEXT 50
+2026-07-08 23:26:21,332 [WARNING] NSE index API 404 for NIFTY MIDCAP 100
+2026-07-08 23:26:22,337 [WARNING] NSE API blocked discovery. Using FALLBACK_STOCKS list.
+2026-07-08 23:26:22,337 [INFO] Total discovered: 44 unique NSE stocks
+2026-07-08 23:26:22,342 [INFO] 📊 Fetching live index quotes...
+2026-07-08 23:26:26,557 [INFO] 📈 Fetching NSE gainers/losers...
+2026-07-08 23:26:27,972 [WARNING] NSE gainers: slice(None, 10, None)
+2026-07-08 23:26:28,299 [WARNING] NSE losers: slice(None, 10, None)
+2026-07-08 23:26:28,300 [INFO] ⚙️ Analysing 44 stocks...
+2026-07-08 23:26:31,700 [ERROR] $SBI.NS: possibly delisted; no price data found  (period=1y)
+2026-07-08 23:26:32,608 [ERROR] $L&T.NS: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-08 23:26:34,161 [ERROR] $HUL.NS: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-08 23:26:42,656 [ERROR] $TATMOTORS.NS: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-08 23:26:52,164 [INFO] ✅ Analysed 40 stocks
+2026-07-08 23:26:52,164 [INFO] 📰 Fetching news...
+2026-07-08 23:26:56,831 [INFO] Fetched 24 news articles
+2026-07-08 23:26:56,833 [INFO] 🎟️ Fetching IPOs...
+2026-07-08 23:27:00,824 [INFO] 🏦 Fetching MF NAVs from AMFI...
+2026-07-08 23:27:02,560 [INFO] AMFI: 13973 MF schemes loaded
+2026-07-08 23:27:02,585 [INFO] 🔔 Checking alert conditions...
+2026-07-08 23:27:02,585 [INFO]   Cycle done — 40 stocks, 0 alerts
+2026-07-08 23:32:02,674 [INFO] ═══════════════════════════════════════════════════════
+2026-07-08 23:32:02,678 [INFO]   🚀 NiveshAI Cycle — 08 Jul 2026 11:32 PM
+2026-07-08 23:32:02,678 [INFO] ═══════════════════════════════════════════════════════
+2026-07-08 23:32:02,680 [INFO] 🔍 Discovering stocks from NSE indices...
+2026-07-08 23:32:04,021 [WARNING] NSE index API 404 for NIFTY 50
+2026-07-08 23:32:05,145 [WARNING] NSE index API 404 for NIFTY NEXT 50
+2026-07-08 23:32:06,277 [WARNING] NSE index API 404 for NIFTY MIDCAP 100
+2026-07-08 23:32:07,282 [WARNING] NSE API blocked discovery. Using FALLBACK_STOCKS list.
+2026-07-08 23:32:07,283 [INFO] Total discovered: 44 unique NSE stocks
+2026-07-08 23:32:07,286 [INFO] 📊 Fetching live index quotes...
+2026-07-08 23:32:11,653 [INFO] 📈 Fetching NSE gainers/losers...
+2026-07-08 23:32:13,104 [WARNING] NSE gainers: slice(None, 10, None)
+2026-07-08 23:32:13,515 [WARNING] NSE losers: slice(None, 10, None)
+2026-07-08 23:32:13,516 [INFO] ⚙️ Analysing 44 stocks...
+2026-07-08 23:32:16,979 [ERROR] $SBI.NS: possibly delisted; no price data found  (period=1y)
+2026-07-08 23:32:18,154 [ERROR] $L&T.NS: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-08 23:32:19,557 [ERROR] $HUL.NS: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-08 23:32:28,028 [ERROR] $TATMOTORS.NS: possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")
+2026-07-08 23:32:37,379 [INFO] ✅ Analysed 40 stocks
+2026-07-08 23:32:37,379 [INFO] 📰 Fetching news...
+2026-07-08 23:32:41,319 [INFO] Fetched 17 news articles
+2026-07-08 23:32:41,321 [INFO] 🎟️ Fetching IPOs...

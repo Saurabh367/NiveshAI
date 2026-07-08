@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --color-bg1: #000010;
+    --color-bg2: #0b0f19;
+    --color-bg3: #1a1f2e;
+    --color-tx1: #f8fafc;
+    --color-tx2: #94a3b8;
+    --color-tx3: #475569;
+    --color-green: #10b981;
+    --color-red: #ef4444;
+    --color-orange: #f59e0b;
+    --color-saffron: #ff9933;
+    --color-emerald: #138808;
+  }
+}
+
+body {
+  background-color: var(--color-bg1);
+  color: var(--color-tx1);
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.glass {
+  background: rgba(11, 15, 25, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+}
+
+.glow-green { box-shadow: 0 0 20px -5px rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.2); }
+.glow-red { box-shadow: 0 0 20px -5px rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.2); }
+
+.up { color: var(--color-green); }
+.down { color: var(--color-red); }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-bg3); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-tx3); }
+
+/* Utility classes for signals */
+.sig-buy { color: var(--color-green); font-weight: 600; }
+.sig-sell { color: var(--color-red); font-weight: 600; }
+.sig-neutral { color: var(--color-orange); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-orange), var(--color-saffron));
+  color: #000;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3); }

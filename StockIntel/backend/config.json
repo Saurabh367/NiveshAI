@@ -1,0 +1,23 @@
+{
+  "email": {
+    "enabled": false,
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "sender_email": "",
+    "sender_password": "",
+    "recipient_email": ""
+  },
+  "watchlist": [],
+  "alerts": [],
+  "settings": {
+    "fetch_interval_minutes": 5,
+    "indices_to_track": [
+      "NIFTY 50",
+      "NIFTY NEXT 50",
+      "NIFTY MIDCAP 100"
+    ],
+    "min_score_to_alert": 80,
+    "min_score_to_suggest": 65,
+    "max_suggestions": 15
+  }
+}
