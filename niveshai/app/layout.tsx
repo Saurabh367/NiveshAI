@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import Sidebar from '@/components/Sidebar'
+import MobileNav from '@/components/MobileNav'
 
 export const metadata: Metadata = {
   title: 'NiveshAI | AI Stock Predictor',
@@ -16,9 +17,10 @@ export default function RootLayout({
     <html lang="en">
       <body className="flex h-screen overflow-hidden">
         <Sidebar />
-        <main className="flex-1 overflow-y-auto relative bg-bg1">
+        <main className="flex-1 overflow-y-auto relative bg-bg1 pb-20 md:pb-0">
           {children}
         </main>
+        <MobileNav />
       </body>
     </html>
   )
