@@ -270,6 +270,18 @@ def search():
             })
     return success(results[:10])
 
+@app.route('/api/logs')
+def logs():
+    try:
+        log_file = BASE / 'niveshai.log'
+        if log_file.exists():
+            content = log_file.read_text(encoding='utf-8')
+            return f"<pre>{content}</pre>"
+        else:
+            return "Log file not found."
+    except Exception as e:
+        return str(e)
+
 if __name__ == '__main__':
     print("🚀 NiveshAI API Server starting on http://localhost:5001")
     app.run(host='0.0.0.0', port=5001, debug=False)
